@@ -123,11 +123,9 @@ export type GalleryItem = { src: string; title: string; category: string; label:
 export const GALLERY: GalleryItem[] = [
   { src: "/images/gallery-burgundy-gradient.jpg", title: "کاشت چشم‌گربه‌ای قرمز", category: "extensions", label: "کاشت" },
   { src: "/images/gallery-cow-print-art.jpg", title: "فرنچ طرح‌دار و ستاره قرمز", category: "art", label: "دیزاین" },
-  { src: "/images/about-nude-rosegold.jpg", title: "ژلیش آیس نود رزگلد", category: "gel", label: "ژلیش" },
   { src: "/images/about-detail-nude-matte.jpg", title: "کاشت بالرینا نود مات", category: "extensions", label: "کاشت" },
   { src: "/images/gallery-blue-gel.jpg", title: "ژلیش آبی کاربنی با طراحی", category: "gel", label: "ژلیش" },
   { src: "/images/gallery-french-minimal.jpg", title: "فرنچ قهوه‌ای مینیمال", category: "art", label: "دیزاین" },
-  { src: "/images/gallery-natural-pink.jpg", title: "ژلیش صورتی آیس مربعی", category: "gel", label: "ژلیش" },
   { src: "/images/hero-detail-pink-shimmer.jpg", title: "ژلیش زرشکی چشم‌گربه‌ای", category: "gel", label: "ژلیش" },
   { src: "/images/hero-cat-eye-red.jpg", title: "دیزاین زرد و فرنچ پلنگی", category: "art", label: "دیزاین" },
   { src: "/images/gallery-pink-shimmer.jpg", title: "ژلیش صورتی شاین", category: "gel", label: "ژلیش" },
