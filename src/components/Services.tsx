@@ -88,8 +88,8 @@ export default function Services() {
                 <Gift className="size-5" />
               </span>
               <div>
-                <p className="text-xs font-black text-deeprose sm:text-sm">با معرفی هر نفر، جفتتون ۲۰٪ تخفیف بگیرید!</p>
-                <p className="mt-1 text-[11px] font-semibold text-softplum">تخفیف ویژه معرفی دوستان برای نوبت بعدی شما و دوستتان</p>
+                <p className="text-xs font-black text-deeprose sm:text-sm">با معرفی هر نفر، خودتون ۲۰٪ تخفیف بگیرید!</p>
+                <p className="mt-1 text-[11px] font-semibold text-softplum">تخفیف ویژه معرفی دوستان برای نوبت بعدی شما</p>
               </div>
             </div>
           </div>
