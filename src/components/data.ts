@@ -126,13 +126,17 @@ export const GALLERY: GalleryItem[] = [
   { src: "/images/about-detail-nude-matte.jpg", title: "کاشت بالرینا نود مات", category: "extensions", label: "کاشت" },
   { src: "/images/gallery-blue-gel.jpg", title: "ژلیش آبی کاربنی با طراحی", category: "gel", label: "ژلیش" },
   { src: "/images/gallery-french-minimal.jpg", title: "فرنچ قهوه‌ای مینیمال", category: "art", label: "دیزاین" },
-  { src: "/images/hero-detail-pink-shimmer.jpg", title: "ژلیش زرشکی چشم‌گربه‌ای", category: "gel", label: "ژلیش" },
   { src: "/images/hero-cat-eye-red.jpg", title: "دیزاین زرد و فرنچ پلنگی", category: "art", label: "دیزاین" },
-  { src: "/images/gallery-pink-shimmer.jpg", title: "ژلیش صورتی شاین", category: "gel", label: "ژلیش" },
   { src: "/images/gallery-yellow-leopard.jpg", title: "ژلیش قرمز با ستاره مشکی", category: "art", label: "دیزاین" },
   { src: "/images/gallery-plum-gloss.jpg", title: "ژلیش بادمجانی براق", category: "gel", label: "ژلیش" },
   { src: "/images/gallery-new-2.jpg", title: "فرنچ سفید کلاسیک", category: "art", label: "دیزاین" },
   { src: "/images/gallery-new-1.jpg", title: "کاشت آبی چشم‌گربه‌ای", category: "extensions", label: "کاشت" },
+  { src: "/images/gallery-brown-dots.jpg", title: "ژلیش قهوه‌ای با خال سفید", category: "art", label: "دیزاین" },
+  { src: "/images/gallery-red-cateye.jpg", title: "ژلیش قرمز چشم‌گربه‌ای", category: "gel", label: "ژلیش" },
+  { src: "/images/gallery-purple-flower.jpg", title: "ژلیش بنفش با دیزاین گل", category: "art", label: "دیزاین" },
+  { src: "/images/gallery-brown-french-gold.jpg", title: "فرنچ قهوه‌ای با دیزاین گل طلایی", category: "art", label: "دیزاین" },
+  { src: "/images/gallery-lilac-french-star.jpg", title: "فرنچ یاسی با ستاره بنفش", category: "art", label: "دیزاین" },
+  { src: "/images/gallery-white-french-almond.jpg", title: "فرنچ سفید بادامی", category: "art", label: "دیزاین" },
 ];
 
 export const formatPrice = (value: number) => `${value.toLocaleString("fa-IR")} تومان`;
