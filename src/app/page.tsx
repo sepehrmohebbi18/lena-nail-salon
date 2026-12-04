@@ -9,7 +9,7 @@ import { BUSINESS } from "@/components/data";
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "NailSalon",
+  "@type": "Person",
   name: BUSINESS.name,
   description: BUSINESS.category,
   telephone: "+989306654829",
