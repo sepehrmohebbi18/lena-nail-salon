@@ -10,9 +10,9 @@ const VALUES = [
 ];
 
 const STEPS: Array<[string, string, string]> = [
-  ["۰۱", "انتخاب خدمت", "خدمت و بازه زمانی دلخواهتان را آنلاین انتخاب کنید."],
-  ["۰۲", "مشاوره و طراحی", "هنگام مراجعه، فرم، رنگ و جزئیات اجرا را با هم نهایی می‌کنیم."],
-  ["۰۳", "مراقبت پس از اجرا", "نکات نگهداری برای ماندگاری بیشتر را با شما مرور می‌کنیم."],
+  ["۱", "انتخاب خدمات", "خدمات و بازه زمانی دلخواهتان را آنلاین انتخاب کنید."],
+  ["۲", "مشاوره و طراحی", "هنگام مراجعه، فرم، رنگ و جزئیات اجرا را با هم نهایی می‌کنیم."],
+  ["۳", "مراقبت پس از اجرا", "نکات نگهداری برای ماندگاری بیشتر را با شما مرور می‌کنیم."],
 ];
 
 export default function About() {
@@ -50,7 +50,7 @@ export default function About() {
         <div className="grid overflow-hidden rounded-[30px] border border-line bg-white shadow-[0_15px_45px_rgba(166,61,110,.07)] md:grid-cols-3">
           {STEPS.map(([number, title, text], index) => (
             <div key={number} className={`relative p-7 sm:p-8 ${index < 2 ? "border-b border-line md:border-b-0 md:border-l" : ""}`}>
-              <span className="font-serif text-4xl italic text-rosegold">{number}</span>
+              <span className="inline-grid size-12 place-items-center rounded-full bg-gradient-to-br from-[#d9a3b8] via-[#c2839a] to-deeprose text-lg font-black text-white shadow-[0_10px_24px_rgba(166,61,110,.35)] ring-4 ring-mid/70">{number}</span>
               <h3 className="mt-3 text-base font-black text-plum">{title}</h3>
               <p className="mt-2 text-xs leading-6 text-softplum">{text}</p>
             </div>
