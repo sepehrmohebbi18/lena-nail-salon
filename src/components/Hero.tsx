@@ -11,12 +11,12 @@ export default function Hero() {
       <div className="relative mx-auto grid max-w-[1380px] items-center gap-14 px-5 pb-20 pt-12 sm:px-8 lg:grid-cols-[.93fr_1.07fr] lg:gap-20 lg:px-12 lg:pb-24 lg:pt-16">
         <div className="animate-enter relative z-10 max-w-2xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#e9b6cf] bg-white/60 px-4 py-2 text-[11px] font-extrabold text-deeprose backdrop-blur sm:text-xs">
-            <Sparkles className="size-3.5 text-rosegold" /> سالن تخصصی ناخن در بلوار استاد معین
+            <Sparkles className="size-3.5 text-rosegold" /> خدمات تخصصی ناخن در بلوار استاد معین
           </div>
           <h1 className="mt-7 text-[clamp(2.25rem,5.4vw,4.6rem)] font-black leading-[1.32] tracking-[-.035em] text-plum">
             تخصصی‌ترین خدمات زیبایی
             <br className="hidden sm:block" /> و کاشت ناخن
-            <span className="mt-1 block bg-gradient-to-l from-rosegold via-deeprose to-rosesoft bg-clip-text font-medium text-transparent">در سالن لنا</span>
+            <span className="mt-1 block bg-gradient-to-l from-rosegold via-deeprose to-rosesoft bg-clip-text font-medium text-transparent">با لنا</span>
           </h1>
           <p className="mt-6 max-w-xl text-[15px] leading-8 text-softplum sm:text-lg sm:leading-9">
             محیطی آرام و کاملاً بهداشتی، متریال درجه یک و طراحی حرفه‌ای؛ برای زیبایی‌ای که روی دستان شما ماندگار بماند.
@@ -38,7 +38,7 @@ export default function Hero() {
             </div>
             <a href="#contact" className="flex items-start gap-3 transition hover:text-deeprose">
               <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#e5dcfb]/80 text-lav"><MapPin className="size-4" /></span>
-              <div><p className="text-xs font-black text-plum">موقعیت سالن</p><p className="mt-1 text-[11px] font-semibold leading-5 text-softplum">بلوار استاد معین،<br />خیابان صاحب‌الزمان</p></div>
+              <div><p className="text-xs font-black text-plum">موقعیت مراجعه</p><p className="mt-1 text-[11px] font-semibold leading-5 text-softplum">بلوار استاد معین،<br />خیابان صاحب‌الزمان</p></div>
             </a>
           </div>
         </div>
@@ -46,7 +46,7 @@ export default function Hero() {
         <div className="animate-enter relative mx-auto w-full max-w-[650px] lg:mx-0" style={{ animationDelay: ".12s" }}>
           <div className="absolute -inset-3 rounded-t-[220px] rounded-b-[40px] border border-[#e9b6cf] sm:-inset-5" />
           <div className="relative aspect-[4/4.6] overflow-hidden rounded-t-[190px] rounded-b-[32px] bg-mid shadow-[0_30px_80px_rgba(166,61,110,.16)] sm:rounded-t-[240px]">
-            <Image src={IMAGES.hero} alt="مانیکور صورتی ظریف در سالن ناخن لنا" fill priority sizes="(max-width: 1024px) 90vw, 50vw" className="object-cover object-center" />
+            <Image src={IMAGES.hero} alt="مانیکور صورتی ظریف توسط لنا" fill priority sizes="(max-width: 1024px) 90vw, 50vw" className="object-cover object-center" />
             <div className="absolute inset-0 bg-gradient-to-t from-deeprose/30 via-transparent to-white/10" />
             <div className="hero-grain pointer-events-none absolute inset-0 opacity-30 mix-blend-soft-light" />
             <div className="absolute inset-x-6 bottom-6 flex items-center justify-between rounded-2xl border border-white/50 bg-white/85 p-4 shadow-xl backdrop-blur-md sm:inset-x-8 sm:bottom-8">

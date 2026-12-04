@@ -8,7 +8,7 @@ export default function Footer() {
         <div>
           <a href="#home" className="flex w-fit items-center gap-3">
             <span className="grid size-12 place-items-center rounded-full bg-gradient-to-br from-rosesoft to-deeprose font-serif text-2xl italic text-white">L</span>
-            <span><span className="block text-lg font-black text-plum">لنا <span className="font-light text-rosegold">|</span> خدمات ناخن</span><span className="mt-1 block text-[9px] tracking-[.24em] text-rosegold" dir="ltr">LENA NAIL SALON</span></span>
+            <span><span className="block text-lg font-black text-plum">لنا <span className="font-light text-rosegold">|</span> خدمات ناخن</span><span className="mt-1 block text-[9px] tracking-[.24em] text-rosegold" dir="ltr">LENA NAILS</span></span>
           </a>
           <p className="mt-5 max-w-sm text-xs leading-7 text-softplum">مراقبت تخصصی، کاشت و طراحی ناخن در محیطی آرام و بهداشتی؛ برای زیبایی و سلامت دستان شما.</p>
           <a href={BUSINESS.instagramHref} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-3 rounded-full border border-rosesoft/40 bg-white/70 px-4 py-3 text-xs font-bold text-deeprose transition hover:bg-deeprose hover:text-white"><Camera className="size-4 text-rosegold" /><span dir="ltr">{BUSINESS.instagram}</span></a>
@@ -16,7 +16,7 @@ export default function Footer() {
         <div>
           <h2 className="text-sm font-black text-plum">دسترسی سریع</h2>
           <ul className="mt-5 space-y-3 text-xs font-semibold text-softplum">
-            {[["home", "صفحه اصلی"], ["services", "خدمات و قیمت‌ها"], ["gallery", "نمونه‌کارها"], ["about", "درباره سالن لنا"], ["contact", "آدرس و تماس"], ["booking", "رزرو نوبت"]].map(([id, label]) => <li key={id}><a href={`#${id}`} className="transition hover:text-deeprose">{label}</a></li>)}
+            {[["home", "صفحه اصلی"], ["services", "خدمات و قیمت‌ها"], ["gallery", "نمونه‌کارها"], ["about", "درباره لنا"], ["contact", "آدرس و تماس"], ["booking", "رزرو نوبت"]].map(([id, label]) => <li key={id}><a href={`#${id}`} className="transition hover:text-deeprose">{label}</a></li>)}
           </ul>
         </div>
         <div>
@@ -37,7 +37,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-rosesoft/30 bg-white/40">
         <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-3 px-5 py-6 text-center text-[10px] font-semibold text-softplum sm:flex-row sm:px-8 lg:px-12">
-          <p>© تمامی حقوق برای سالن ناخن لنا محفوظ است.</p>
+          <p>© تمامی حقوق برای لنا محفوظ است.</p>
           <p className="flex items-center gap-2"><Sparkles className="size-3 text-rosegold" /> زیبایی، با وسواس در جزئیات</p>
         </div>
       </div>

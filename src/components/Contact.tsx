@@ -12,14 +12,14 @@ export default function Contact() {
         <div className="max-w-2xl">
           <p className="flex items-center gap-3 text-[11px] font-black tracking-[.18em] text-rosegold"><span className="h-px w-9 bg-rosegold" /> LOCATION & CONTACT</p>
           <h2 className="mt-4 text-3xl font-black text-plum sm:text-4xl lg:text-[46px]">موقعیت و راه‌های ارتباطی</h2>
-          <p className="mt-4 text-sm leading-8 text-softplum">برای رزرو نوبت، مشاوره انتخاب خدمت یا مسیریابی به سالن لنا، از راه‌های زیر با ما در ارتباط باشید.</p>
+          <p className="mt-4 text-sm leading-8 text-softplum">برای رزرو نوبت پیش لنا، مشاوره انتخاب خدمت یا مسیریابی، از راه‌های زیر با لنا در ارتباط باشید.</p>
         </div>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[.85fr_1.15fr]">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
             <a href={BUSINESS.baladUrl} target="_blank" rel="noreferrer" className={`group ${cardClass}`}>
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-rosesoft to-deeprose text-white"><MapPin className="size-5" /></span>
-              <span><span className="block text-sm font-black text-plum">آدرس سالن</span><span className="mt-2 block text-xs leading-7 text-softplum">{BUSINESS.address}</span><span className="mt-3 flex items-center gap-1 text-[10px] font-bold text-deeprose">مشاهده در بلد <ArrowUpLeft className="size-3 transition group-hover:-translate-x-1" /></span></span>
+              <span><span className="block text-sm font-black text-plum">آدرس مراجعه</span><span className="mt-2 block text-xs leading-7 text-softplum">{BUSINESS.address}</span><span className="mt-3 flex items-center gap-1 text-[10px] font-bold text-deeprose">مشاهده در بلد <ArrowUpLeft className="size-3 transition group-hover:-translate-x-1" /></span></span>
             </a>
             <a href={BUSINESS.phoneHref} className={cardClass}>
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#e5dcfb]/90 text-lav"><Phone className="size-5" /></span>
@@ -48,7 +48,7 @@ export default function Contact() {
             <span className="absolute bottom-[20%] left-[24%] rotate-6 text-[10px] font-bold text-softplum">خیابان صاحب‌الزمان</span>
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
               <span className="relative mx-auto grid size-20 place-items-center rounded-full bg-deeprose/10"><span className="absolute inset-0 animate-ping rounded-full bg-deeprose/15" /><span className="relative grid size-14 place-items-center rounded-full bg-gradient-to-br from-rosesoft to-deeprose text-white shadow-[0_12px_30px_rgba(166,61,110,.35)]"><MapPin className="size-7" /></span></span>
-              <span className="mt-4 block rounded-full bg-white px-5 py-2 text-xs font-black text-plum shadow-lg">سالن ناخن لنا</span>
+              <span className="mt-4 block rounded-full bg-white px-5 py-2 text-xs font-black text-plum shadow-lg">خدمات ناخن لنا</span>
             </div>
             <div className="absolute inset-x-5 bottom-5 flex flex-col items-center justify-between gap-3 rounded-2xl border border-white bg-white/90 p-4 shadow-lg backdrop-blur sm:flex-row sm:px-5">
               <p className="text-center text-[11px] font-bold leading-6 text-softplum sm:text-right">محله جی، بلوار استاد معین<br />خیابان صاحب‌الزمان</p>

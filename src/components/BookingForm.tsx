@@ -64,7 +64,7 @@ export default function BookingForm() {
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
-    if (isFriday) { setError("سالن لنا جمعه‌ها تعطیل است؛ لطفاً روز دیگری انتخاب کنید."); return; }
+    if (isFriday) { setError("جمعه‌ها نوبت داده نمی‌شود؛ لطفاً روز دیگری انتخاب کنید."); return; }
     if (!date || !time) { setError("لطفاً تاریخ و ساعت مراجعه را انتخاب کنید."); return; }
     const normalizedPhone = toEnglishDigits(phone).replace(/\D/g, "");
     if (normalizedPhone.length < 10 || normalizedPhone.length > 12) { setError("شماره تماس معتبر وارد کنید."); return; }
@@ -104,7 +104,7 @@ export default function BookingForm() {
     const compactDate = success.date.replaceAll("-", "");
     const compactTime = success.time.replace(":", "") + "00";
     const endTime = `${String(Math.floor(end / 60)).padStart(2, "0")}${String(end % 60).padStart(2, "0")}00`;
-    const content = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Lena Nail Salon//FA", "BEGIN:VEVENT", `UID:${success.code}@lena-nail`, `DTSTART:${compactDate}T${compactTime}`, `DTEND:${compactDate}T${endTime}`, `SUMMARY:نوبت ${success.service} — سالن ناخن لنا`, `LOCATION:${BUSINESS.address}`, `DESCRIPTION:کد پیگیری ${success.code}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const content = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Lena Nails//FA", "BEGIN:VEVENT", `UID:${success.code}@lena-nail`, `DTSTART:${compactDate}T${compactTime}`, `DTEND:${compactDate}T${endTime}`, `SUMMARY:نوبت ${success.service} — لنا`, `LOCATION:${BUSINESS.address}`, `DESCRIPTION:کد پیگیری ${success.code}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     const url = URL.createObjectURL(new Blob([content], { type: "text/calendar;charset=utf-8" }));
     const anchor = document.createElement("a");
     anchor.href = url; anchor.download = `lena-${success.code}.ics`; anchor.click();
@@ -116,7 +116,7 @@ export default function BookingForm() {
       <span className="mx-auto grid size-16 place-items-center rounded-full bg-[#e8f3ea] text-[#4f8d61]"><CheckCircle2 className="size-8" /></span>
       <p className="mt-5 text-[11px] font-black tracking-widest text-rosegold">BOOKING RECEIVED</p>
       <h3 className="mt-2 text-2xl font-black">درخواست نوبت شما ثبت شد</h3>
-      <p className="mx-auto mt-3 max-w-md text-xs leading-7 text-softplum">نوبت شما با موفقیت در سیستم ثبت شد. کد پیگیری را نزد خود نگه دارید؛ در صورت نیاز می‌توانید با سالن تماس بگیرید.</p>
+      <p className="mx-auto mt-3 max-w-md text-xs leading-7 text-softplum">نوبت شما با موفقیت در سیستم ثبت شد. کد پیگیری را نزد خود نگه دارید؛ در صورت نیاز می‌توانید با لنا تماس بگیرید.</p>
       <div className="mx-auto mt-6 max-w-md rounded-2xl border border-dashed border-rosesoft/60 bg-soft p-5">
         <p className="text-[10px] font-bold text-softplum">کد پیگیری</p>
         <p className="mt-1 text-2xl font-black tracking-[.12em] text-deeprose" dir="ltr">{success.code}</p>
@@ -125,7 +125,7 @@ export default function BookingForm() {
         </div>
       </div>
       <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-        <a href={BUSINESS.phoneHref} className="inline-flex items-center justify-center gap-2 rounded-full bg-plum px-6 py-3.5 text-xs font-black text-white transition hover:bg-deeprose"><Phone className="size-4" /> تماس با سالن</a>
+        <a href={BUSINESS.phoneHref} className="inline-flex items-center justify-center gap-2 rounded-full bg-plum px-6 py-3.5 text-xs font-black text-white transition hover:bg-deeprose"><Phone className="size-4" /> تماس با لنا</a>
         <button type="button" onClick={downloadCalendar} className="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-6 py-3.5 text-xs font-black text-plum transition hover:border-rosesoft hover:text-deeprose"><Download className="size-4" /> افزودن به تقویم</button>
         <button type="button" onClick={() => { setSuccess(null); setDate(""); setTime(""); setName(""); setPhone(""); setNote(""); }} className="rounded-full border border-line bg-white px-6 py-3.5 text-xs font-black text-plum transition hover:border-rosesoft hover:text-deeprose">ثبت نوبت دیگر</button>
       </div>
@@ -151,7 +151,7 @@ export default function BookingForm() {
         </label>
         <label className="text-xs font-black sm:col-span-2">تاریخ مراجعه
           <span className="relative block"><CalendarDays className="pointer-events-none absolute right-4 top-[27px] size-4 text-rosesoft" /><input type="date" value={date} min={today} max={maxDate} onChange={event => { setDate(event.target.value); setTime(""); setError(""); }} required className={`${inputClass} pr-11`} /></span>
-          {isFriday && <span className="mt-2 block text-[11px] font-bold text-coral">جمعه‌ها تعطیل هستیم؛ لطفاً شنبه تا پنجشنبه را انتخاب کنید.</span>}
+          {isFriday && <span className="mt-2 block text-[11px] font-bold text-coral">جمعه‌ها نوبت داده نمی‌شود؛ لطفاً شنبه تا پنجشنبه را انتخاب کنید.</span>}
         </label>
       </div>
 
@@ -162,7 +162,7 @@ export default function BookingForm() {
             const allowed = allowedTimes.includes(slot);
             const booked = bookedTimes.includes(slot);
             const disabled = !allowed || booked;
-            return <button key={slot} type="button" disabled={disabled} onClick={() => setTime(slot)} aria-pressed={time === slot} title={!allowed ? "زمان این خدمت با ساعت پایان کار سالن سازگار نیست" : booked ? "این ساعت قبلاً رزرو شده است" : `انتخاب ساعت ${toPersianDigits(slot)}`} className={`rounded-xl border py-3 text-xs font-black transition disabled:cursor-not-allowed disabled:border-transparent disabled:bg-soft disabled:text-rosesoft/60 disabled:line-through ${time === slot ? "border-deeprose bg-deeprose text-white" : "border-line bg-white text-plum hover:border-rosesoft hover:bg-soft"}`}>{toPersianDigits(slot)}</button>;
+            return <button key={slot} type="button" disabled={disabled} onClick={() => setTime(slot)} aria-pressed={time === slot} title={!allowed ? "زمان این خدمت با ساعت پایان کار سازگار نیست" : booked ? "این ساعت قبلاً رزرو شده است" : `انتخاب ساعت ${toPersianDigits(slot)}`} className={`rounded-xl border py-3 text-xs font-black transition disabled:cursor-not-allowed disabled:border-transparent disabled:bg-soft disabled:text-rosesoft/60 disabled:line-through ${time === slot ? "border-deeprose bg-deeprose text-white" : "border-line bg-white text-plum hover:border-rosesoft hover:bg-soft"}`}>{toPersianDigits(slot)}</button>;
           })}
         </div>
         {!date && <p className="mt-2 text-[10px] font-semibold text-softplum/80">برای دیدن ساعت‌های خالی ابتدا تاریخ را انتخاب کنید.</p>}
@@ -179,7 +179,7 @@ export default function BookingForm() {
 
       {error && <p className="mt-4 rounded-xl bg-[#ffe9ea] px-4 py-3 text-xs font-bold leading-6 text-[#c2454f]" role="alert">{error}</p>}
       <button type="submit" disabled={submitting || isFriday} className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-l from-[#c2839a] to-deeprose py-4 text-sm font-black text-white shadow-[0_14px_30px_rgba(166,61,110,.22)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_38px_rgba(166,61,110,.28)] disabled:cursor-not-allowed disabled:opacity-60">
-        {submitting ? <><LoaderCircle className="size-5 animate-spin" /> در حال ثبت نوبت...</> : <><Check className="size-5" /> ثبت نوبت در سالن لنا</>}
+        {submitting ? <><LoaderCircle className="size-5 animate-spin" /> در حال ثبت نوبت...</> : <><Check className="size-5" /> ثبت نوبت با لنا</>}
       </button>
       <p className="mt-4 flex items-center justify-center gap-2 text-center text-[10px] font-semibold leading-5 text-softplum"><ShieldCheck className="size-3.5 shrink-0 text-rosesoft" /> اطلاعات شما فقط برای هماهنگی نوبت استفاده می‌شود.</p>
     </form>

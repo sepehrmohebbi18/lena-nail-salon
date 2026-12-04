@@ -11,7 +11,7 @@ const VALUES = [
 
 const STEPS: Array<[string, string, string]> = [
   ["۰۱", "انتخاب خدمت", "خدمت و بازه زمانی دلخواهتان را آنلاین انتخاب کنید."],
-  ["۰۲", "مشاوره و طراحی", "در سالن فرم، رنگ و جزئیات اجرا را با هم نهایی می‌کنیم."],
+  ["۰۲", "مشاوره و طراحی", "هنگام مراجعه، فرم، رنگ و جزئیات اجرا را با هم نهایی می‌کنیم."],
   ["۰۳", "مراقبت پس از اجرا", "نکات نگهداری برای ماندگاری بیشتر را با شما مرور می‌کنیم."],
 ];
 
@@ -31,8 +31,8 @@ export default function About() {
 
         <div>
           <p className="flex items-center gap-3 text-[11px] font-black tracking-[.18em] text-rosegold"><span className="h-px w-9 bg-rosegold" /> ABOUT LENA</p>
-          <h2 className="mt-4 text-3xl font-black leading-tight text-plum sm:text-4xl lg:text-[46px]">درباره سالن لنا</h2>
-          <p className="mt-5 text-sm leading-8 text-softplum sm:text-base sm:leading-9">لنا فضایی آرام و زنانه برای مراقبت تخصصی از ناخن‌هاست. اینجا هر اجرا با گوش‌دادن به سلیقه شما و بررسی وضعیت ناخن آغاز می‌شود؛ تا نتیجه علاوه بر زیبایی، تمیز، راحت و متناسب با دستانتان باشد.</p>
+          <h2 className="mt-4 text-3xl font-black leading-tight text-plum sm:text-4xl lg:text-[46px]">درباره لنا</h2>
+          <p className="mt-5 text-sm leading-8 text-softplum sm:text-base sm:leading-9">لنا متخصص مراقبت و زیبایی ناخن است. هر اجرا با گوش‌دادن به سلیقه شما و بررسی وضعیت ناخن آغاز می‌شود؛ تا نتیجه علاوه بر زیبایی، تمیز، راحت و متناسب با دستانتان باشد.</p>
 
           <div className="mt-8 grid gap-x-7 gap-y-7 sm:grid-cols-2">
             {VALUES.map(value => (
