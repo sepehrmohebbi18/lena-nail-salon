@@ -19,13 +19,10 @@ export default function About() {
   return (
     <section id="about" className="overflow-hidden py-24 sm:py-28 lg:py-32">
       <div className="mx-auto grid max-w-[1280px] items-center gap-16 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-24 lg:px-12">
-        <div className="relative mx-auto w-full max-w-[520px] pb-12 pl-8 sm:pl-14">
+        <div className="relative mx-auto w-full max-w-[520px]">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] rounded-tl-[130px] shadow-[0_30px_70px_rgba(166,61,110,.15)]">
-            <Image src={IMAGES.about} alt="اجرای دقیق ژلیش توسط متخصص ناخن" fill sizes="(max-width: 1024px) 90vw, 42vw" className="object-cover" />
+            <Image src={IMAGES.aboutDetail} alt="اجرای دقیق ژلیش توسط متخصص ناخن" fill sizes="(max-width: 1024px) 90vw, 42vw" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-deeprose/25 to-transparent" />
-          </div>
-          <div className="absolute bottom-0 left-0 w-[46%] overflow-hidden rounded-[24px] border-[7px] border-base bg-white shadow-[0_20px_45px_rgba(166,61,110,.18)]">
-            <Image src={IMAGES.aboutDetail} alt="انتخاب رنگ از پالت لاک ناخن" width={500} height={600} className="aspect-[4/5] w-full object-cover" />
           </div>
           <div className="absolute -right-3 top-10 grid size-24 place-items-center rounded-full border border-rosesoft/40 bg-white text-center shadow-lg sm:-right-7 sm:size-28">
             <div><Sparkles className="mx-auto size-5 text-rosegold" /><p className="mt-1 text-[10px] font-black leading-4 text-deeprose">زیبایی در<br />جزئیات</p></div>

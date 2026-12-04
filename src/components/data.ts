@@ -14,7 +14,6 @@ export const BUSINESS = {
 export const IMAGES = {
   hero: "/images/gallery-burgundy-gradient.jpg",
   heroDetail: "/images/gallery-pink-shimmer.jpg",
-  about: "/images/about-nude-rosegold.jpg",
   aboutDetail: "/images/about-detail-nude-matte.jpg",
 };
 
