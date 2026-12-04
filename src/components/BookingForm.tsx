@@ -8,13 +8,6 @@ type SuccessBooking = { code: string; service: string; date: string; time: strin
 const inputClass = "mt-2 w-full rounded-2xl border border-line bg-base px-4 py-3.5 text-sm font-bold text-plum outline-none transition placeholder:font-normal placeholder:text-rosesoft/70 focus:border-deeprose focus:bg-white focus:ring-4 focus:ring-deeprose/10";
 const toEnglishDigits = (value: string) => value.replace(/[\u06F0-\u06F9]/g, d => String("\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9".indexOf(d))).replace(/[\u0660-\u0669]/g, d => String("\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".indexOf(d)));
 
-function generateCode() {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let code = "LN-";
-  for (let i = 0; i < 5; i++) code += chars[Math.floor(Math.random() * chars.length)];
-  return code;
-}
-
 export default function BookingForm() {
   const [serviceId, setServiceId] = useState(SERVICES[0].id);
   const [date, setDate] = useState("");
@@ -22,6 +15,8 @@ export default function BookingForm() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [note, setNote] = useState("");
+  const [bookedTimes, setBookedTimes] = useState<string[]>([]);
+  const [loadingTimes, setLoadingTimes] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState<SuccessBooking | null>(null);
@@ -45,8 +40,26 @@ export default function BookingForm() {
   }, []);
 
   useEffect(() => {
-    if (time && !allowedTimes.includes(time)) setTime("");
-  }, [allowedTimes, time]);
+    if (!date || isFriday) { setBookedTimes([]); return; }
+    const controller = new AbortController();
+    setLoadingTimes(true);
+    fetch(`/api/bookings?date=${date}&serviceId=${serviceId}`, { signal: controller.signal })
+      .then(async response => {
+        if (!response.ok) return { bookedTimes: [] };
+        return response.json() as Promise<{ bookedTimes?: string[] }>;
+      })
+      .then(data => setBookedTimes(Array.isArray(data.bookedTimes) ? data.bookedTimes : []))
+      .catch((reason: unknown) => {
+        if (reason instanceof DOMException && reason.name === "AbortError") return;
+        setBookedTimes([]);
+      })
+      .finally(() => { if (!controller.signal.aborted) setLoadingTimes(false); });
+    return () => controller.abort();
+  }, [date, isFriday, serviceId]);
+
+  useEffect(() => {
+    if (time && (!allowedTimes.includes(time) || bookedTimes.includes(time))) setTime("");
+  }, [allowedTimes, bookedTimes, time]);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -56,11 +69,32 @@ export default function BookingForm() {
     const normalizedPhone = toEnglishDigits(phone).replace(/\D/g, "");
     if (normalizedPhone.length < 10 || normalizedPhone.length > 12) { setError("شماره تماس معتبر وارد کنید."); return; }
     if (name.trim().length < 3) { setError("لطفاً نام و نام خانوادگی را وارد کنید."); return; }
+
     setSubmitting(true);
-    await new Promise(resolve => setTimeout(resolve, 800));
-    const code = generateCode();
-    setSuccess({ code, service: service.name, date, time, duration: service.duration });
-    setSubmitting(false);
+    try {
+      const response = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ serviceId, date, time, name: name.trim(), phone: normalizedPhone, note: note.trim() }),
+      });
+      const contentType = response.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        throw new Error("سرور ثبت نوبت در دسترس نیست (این بخش روی کلادفلر فعال می‌شود).");
+      }
+      const data = (await response.json()) as { error?: string; booking?: { code: string } };
+      if (!response.ok || !data.booking) throw new Error(data.error || "ثبت نوبت انجام نشد.");
+      setSuccess({ code: data.booking.code, service: service.name, date, time, duration: service.duration });
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "خطا در ارتباط با سرور؛ دوباره تلاش کنید.");
+      if (date) {
+        const refreshed = await fetch(`/api/bookings?date=${date}&serviceId=${serviceId}`)
+          .then(result => (result.ok ? result.json() : null))
+          .catch(() => null) as { bookedTimes?: string[] } | null;
+        if (refreshed?.bookedTimes) setBookedTimes(refreshed.bookedTimes);
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const downloadCalendar = () => {
@@ -82,7 +116,7 @@ export default function BookingForm() {
       <span className="mx-auto grid size-16 place-items-center rounded-full bg-[#e8f3ea] text-[#4f8d61]"><CheckCircle2 className="size-8" /></span>
       <p className="mt-5 text-[11px] font-black tracking-widest text-rosegold">BOOKING RECEIVED</p>
       <h3 className="mt-2 text-2xl font-black">درخواست نوبت شما ثبت شد</h3>
-      <p className="mx-auto mt-3 max-w-md text-xs leading-7 text-softplum">برای تأیید نهایی نوبت، لطفاً با سالن تماس بگیرید و کد پیگیری خود را اعلام کنید.</p>
+      <p className="mx-auto mt-3 max-w-md text-xs leading-7 text-softplum">نوبت شما با موفقیت در سیستم ثبت شد. کد پیگیری را نزد خود نگه دارید؛ در صورت نیاز می‌توانید با سالن تماس بگیرید.</p>
       <div className="mx-auto mt-6 max-w-md rounded-2xl border border-dashed border-rosesoft/60 bg-soft p-5">
         <p className="text-[10px] font-bold text-softplum">کد پیگیری</p>
         <p className="mt-1 text-2xl font-black tracking-[.12em] text-deeprose" dir="ltr">{success.code}</p>
@@ -113,7 +147,7 @@ export default function BookingForm() {
           <span className="relative block"><UserRound className="absolute right-4 top-[27px] size-4 text-rosesoft" /><input value={name} onChange={event => setName(event.target.value)} required minLength={3} autoComplete="name" placeholder="نام شما" className={`${inputClass} pr-11`} /></span>
         </label>
         <label className="text-xs font-black">شماره تماس
-          <span className="relative block"><Phone className="absolute right-4 top-[27px] size-4 text-rosesoft" /><input value={phone} onChange={event => setPhone(event.target.value)} required inputMode="tel" autoComplete="tel" placeholder="۰۹۱ ۱۲۳ ۴۵۶" className={`${inputClass} pr-11`} dir="rtl" /></span>
+          <span className="relative block"><Phone className="absolute right-4 top-[27px] size-4 text-rosesoft" /><input value={phone} onChange={event => setPhone(event.target.value)} required inputMode="tel" autoComplete="tel" placeholder="۰۹۱۲ ۱۲۳ ۴۵۶۷" className={`${inputClass} pr-11`} dir="rtl" /></span>
         </label>
         <label className="text-xs font-black sm:col-span-2">تاریخ مراجعه
           <span className="relative block"><CalendarDays className="pointer-events-none absolute right-4 top-[27px] size-4 text-rosesoft" /><input type="date" value={date} min={today} max={maxDate} onChange={event => { setDate(event.target.value); setTime(""); setError(""); }} required className={`${inputClass} pr-11`} /></span>
@@ -121,15 +155,17 @@ export default function BookingForm() {
         </label>
       </div>
 
-      <fieldset className="mt-6" disabled={!date || isFriday}>
-        <legend className="flex w-full items-center justify-between text-xs font-black">ساعت مراجعه</legend>
+      <fieldset className="mt-6" disabled={!date || isFriday || loadingTimes}>
+        <legend className="flex w-full items-center justify-between text-xs font-black">ساعت مراجعه {loadingTimes && <span className="flex items-center gap-1 text-[10px] font-semibold text-softplum"><LoaderCircle className="size-3 animate-spin" /> بررسی نوبت‌ها</span>}</legend>
         <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
           {TIME_SLOTS.map(slot => {
             const allowed = allowedTimes.includes(slot);
-            return <button key={slot} type="button" disabled={!allowed} onClick={() => setTime(slot)} aria-pressed={time === slot} title={!allowed ? "زمان این خدمت با ساعت پایان کار سالن سازگار نیست" : `انتخاب ساعت ${toPersianDigits(slot)}`} className={`rounded-xl border py-3 text-xs font-black transition disabled:cursor-not-allowed disabled:border-transparent disabled:bg-soft disabled:text-rosesoft/60 disabled:line-through ${time === slot ? "border-deeprose bg-deeprose text-white" : "border-line bg-white text-plum hover:border-rosesoft hover:bg-soft"}`}>{toPersianDigits(slot)}</button>;
+            const booked = bookedTimes.includes(slot);
+            const disabled = !allowed || booked;
+            return <button key={slot} type="button" disabled={disabled} onClick={() => setTime(slot)} aria-pressed={time === slot} title={!allowed ? "زمان این خدمت با ساعت پایان کار سالن سازگار نیست" : booked ? "این ساعت قبلاً رزرو شده است" : `انتخاب ساعت ${toPersianDigits(slot)}`} className={`rounded-xl border py-3 text-xs font-black transition disabled:cursor-not-allowed disabled:border-transparent disabled:bg-soft disabled:text-rosesoft/60 disabled:line-through ${time === slot ? "border-deeprose bg-deeprose text-white" : "border-line bg-white text-plum hover:border-rosesoft hover:bg-soft"}`}>{toPersianDigits(slot)}</button>;
           })}
         </div>
-        {!date && <p className="mt-2 text-[10px] font-semibold text-softplum/80">برای دیدن ساعت‌ها ابتدا تاریخ را انتخاب کنید.</p>}
+        {!date && <p className="mt-2 text-[10px] font-semibold text-softplum/80">برای دیدن ساعت‌های خالی ابتدا تاریخ را انتخاب کنید.</p>}
       </fieldset>
 
       <label className="mt-6 block text-xs font-black">توضیحات <span className="font-normal text-softplum">(اختیاری)</span>
@@ -145,7 +181,7 @@ export default function BookingForm() {
       <button type="submit" disabled={submitting || isFriday} className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-l from-[#c2839a] to-deeprose py-4 text-sm font-black text-white shadow-[0_14px_30px_rgba(166,61,110,.22)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_38px_rgba(166,61,110,.28)] disabled:cursor-not-allowed disabled:opacity-60">
         {submitting ? <><LoaderCircle className="size-5 animate-spin" /> در حال ثبت نوبت...</> : <><Check className="size-5" /> ثبت نوبت در سالن لنا</>}
       </button>
-      <p className="mt-4 flex items-center justify-center gap-2 text-center text-[10px] font-semibold leading-5 text-softplum"><ShieldCheck className="size-3.5 shrink-0 text-rosesoft" /> پس از ثبت، برای تأیید نهایی با سالن تماس بگیرید.</p>
+      <p className="mt-4 flex items-center justify-center gap-2 text-center text-[10px] font-semibold leading-5 text-softplum"><ShieldCheck className="size-3.5 shrink-0 text-rosesoft" /> اطلاعات شما فقط برای هماهنگی نوبت استفاده می‌شود.</p>
     </form>
   );
 }
