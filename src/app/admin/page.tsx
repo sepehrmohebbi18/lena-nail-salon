@@ -208,7 +208,7 @@ export default function AdminPage() {
               <Lock className="size-6" />
             </span>
             <p className="mt-4 text-[10px] font-black tracking-[.18em] text-rosegold">LENA ADMIN</p>
-            <h1 className="mt-2 text-2xl font-black text-plum">پنل مدیریت سالن لنا</h1>
+            <h1 className="mt-2 text-2xl font-black text-plum">پنل مدیریت لنا</h1>
             <p className="mt-2 text-xs leading-6 text-softplum">برای مشاهده و مدیریت رزروهای مشتریان، رمز عبور مدیریت را وارد کنید.</p>
           </div>
 
@@ -260,7 +260,7 @@ export default function AdminPage() {
               <Sparkles className="size-5" />
             </span>
             <div>
-              <h1 className="text-base font-black sm:text-lg">پنل مدیریت رزروها — سالن لنا</h1>
+              <h1 className="text-base font-black sm:text-lg">پنل مدیریت رزروها — لنا</h1>
               <p className="text-[11px] font-semibold text-softplum">مشاهده، تأیید و پیگیری نوبت‌های ثبت‌شده</p>
             </div>
           </div>
