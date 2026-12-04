@@ -1,0 +1,8 @@
+name = "lena-nail-salon"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = "out"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lena-nail-bookings"
+database_id = "63764b4e-74ec-4a81-97b6-dba887bbb93c"
