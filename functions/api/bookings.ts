@@ -1,0 +1,126 @@
+import {
+  PagesContext,
+  SERVICES_CATALOG,
+  VALID_TIME_SLOTS,
+  ensureSchema,
+  generateBookingCode,
+  jsonResponse,
+} from "../_lib/db";
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+export async function onRequestGet({ request, env }: PagesContext): Promise<Response> {
+  if (!env.DB) {
+    return jsonResponse({ bookedTimes: [], warning: "DB binding not configured" });
+  }
+  const url = new URL(request.url);
+  const date = url.searchParams.get("date") || "";
+  if (!DATE_RE.test(date)) {
+    return jsonResponse({ error: "فرمت تاریخ معتبر نیست." }, 400);
+  }
+
+  try {
+    await ensureSchema(env.DB);
+    const { results } = await env.DB
+      .prepare(
+        `SELECT booking_time FROM bookings WHERE booking_date = ? AND status != 'cancelled'`
+      )
+      .bind(date)
+      .all<{ booking_time: string }>();
+
+    const bookedTimes = results.map(r => r.booking_time);
+    return jsonResponse({ bookedTimes });
+  } catch (err) {
+    console.error("GET /api/bookings error:", err);
+    return jsonResponse({ error: "خطا در بررسی ساعت‌های خالی." }, 500);
+  }
+}
+
+export async function onRequestPost({ request, env }: PagesContext): Promise<Response> {
+  if (!env.DB) {
+    return jsonResponse(
+      { error: "دیتابیس کلادفلر (D1 binding = DB) هنوز متصل نشده است." },
+      500
+    );
+  }
+
+  let body: Record<string, unknown>;
+  try {
+    body = (await request.json()) as Record<string, unknown>;
+  } catch {
+    return jsonResponse({ error: "درخواست نامعتبر است." }, 400);
+  }
+
+  const serviceId = typeof body.serviceId === "string" ? body.serviceId.trim() : "";
+  const date = typeof body.date === "string" ? body.date.trim() : "";
+  const time = typeof body.time === "string" ? body.time.trim() : "";
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  const phone = typeof body.phone === "string" ? body.phone.replace(/\D/g, "") : "";
+  const note = typeof body.note === "string" ? body.note.trim().slice(0, 500) : "";
+
+  const service = SERVICES_CATALOG[serviceId];
+  if (!service) {
+    return jsonResponse({ error: "خدمت انتخاب‌شده معتبر نیست." }, 400);
+  }
+  if (!DATE_RE.test(date)) {
+    return jsonResponse({ error: "تاریخ انتخاب‌شده معتبر نیست." }, 400);
+  }
+  if (new Date(`${date}T12:00:00Z`).getUTCDay() === 5) {
+    return jsonResponse({ error: "سالن لنا جمعه‌ها تعطیل است؛ لطفاً روز دیگری انتخاب کنید." }, 400);
+  }
+  if (!VALID_TIME_SLOTS.includes(time)) {
+    return jsonResponse({ error: "ساعت انتخاب‌شده معتبر نیست." }, 400);
+  }
+  const [hours, minutes] = time.split(":").map(Number);
+  if (hours * 60 + minutes + service.duration > 19 * 60) {
+    return jsonResponse({ error: "زمان این خدمت با ساعت پایان کار سالن سازگار نیست." }, 400);
+  }
+  if (name.length < 3 || name.length > 100) {
+    return jsonResponse({ error: "لطفاً نام و نام خانوادگی معتبر وارد کنید." }, 400);
+  }
+  if (phone.length < 10 || phone.length > 12) {
+    return jsonResponse({ error: "شماره تماس معتبر وارد کنید." }, 400);
+  }
+
+  try {
+    await ensureSchema(env.DB);
+
+    const existing = await env.DB
+      .prepare(
+        `SELECT id FROM bookings WHERE booking_date = ? AND booking_time = ? AND status != 'cancelled' LIMIT 1`
+      )
+      .bind(date, time)
+      .first<{ id: number }>();
+
+    if (existing) {
+      return jsonResponse({ error: "این ساعت قبلاً رزرو شده است؛ لطفاً ساعت دیگری انتخاب کنید." }, 409);
+    }
+
+    const code = generateBookingCode();
+    await env.DB
+      .prepare(
+        `INSERT INTO bookings (code, service_id, service_name, price, duration, booking_date, booking_time, customer_name, customer_phone, note, status)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')`
+      )
+      .bind(code, serviceId, service.name, service.price, service.duration, date, time, name, phone, note)
+      .run();
+
+    return jsonResponse(
+      {
+        booking: {
+          code,
+          serviceId,
+          serviceName: service.name,
+          date,
+          time,
+          duration: service.duration,
+          status: "pending",
+        },
+      },
+      201
+    );
+  } catch (err) {
+    console.error("POST /api/bookings error:", err);
+    return jsonResponse({ error: "خطا در ثبت نوبت؛ لطفاً دوباره تلاش کنید." }, 500);
+  }
+}
