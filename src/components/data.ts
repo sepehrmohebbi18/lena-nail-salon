@@ -1,7 +1,7 @@
 export const BUSINESS = {
-  name: "سالن ناخن لنا",
+  name: "خدمات ناخن لنا",
   shortName: "لنا",
-  category: "خدمات ناخن، آرایشگاه زنانه و زیبایی",
+  category: "خدمات تخصصی ناخن",
   address: "تهران، جی، بلوار استاد معین، خیابان صاحب‌الزمان",
   phone: "۰۹۳۰  ۶۶۵  ۴۸۲۹",
   phoneHref: "tel:+989306654829",
@@ -136,6 +136,9 @@ export const GALLERY: GalleryItem[] = [
   { src: "/images/gallery-brown-french-gold.jpg", title: "فرنچ قهوه‌ای با دیزاین گل طلایی", category: "art", label: "دیزاین" },
   { src: "/images/gallery-lilac-french-star.jpg", title: "فرنچ یاسی با ستاره بنفش", category: "art", label: "دیزاین" },
   { src: "/images/gallery-white-french-almond.jpg", title: "فرنچ سفید بادامی", category: "art", label: "دیزاین" },
+  { src: "/images/gallery-silver-star.jpg", title: "ژلیش آیس نقره‌ای با دیزاین ستاره", category: "art", label: "دیزاین" },
+  { src: "/images/gallery-burgundy-croc.jpg", title: "ژلیش زرشکی چشم‌گربه‌ای با دیزاین کروکودیل", category: "art", label: "دیزاین" },
+  { src: "/images/gallery-blue-pink-dots.jpg", title: "ژلیش آبی آیس با دیزاین خال و گل صورتی", category: "art", label: "دیزاین" },
 ];
 
 export const formatPrice = (value: number) => `${value.toLocaleString("fa-IR")} تومان`;

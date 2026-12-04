@@ -1,12 +1,54 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
-import { CalendarCheck, CalendarDays, Check, CheckCircle2, ChevronDown, Clock3, Download, LoaderCircle, Phone, ShieldCheck, UserRound } from "lucide-react";
+import { CalendarCheck, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock3, Download, LoaderCircle, Phone, ShieldCheck, UserRound } from "lucide-react";
 import { BUSINESS, SERVICES, TIME_SLOTS, formatDuration, formatPrice, toPersianDigits } from "./data";
 
 type SuccessBooking = { code: string; service: string; date: string; time: string; duration: number };
 const inputClass = "mt-2 w-full rounded-2xl border border-line bg-base px-4 py-3.5 text-sm font-bold text-plum outline-none transition placeholder:font-normal placeholder:text-rosesoft/70 focus:border-deeprose focus:bg-white focus:ring-4 focus:ring-deeprose/10";
 const toEnglishDigits = (value: string) => value.replace(/[\u06F0-\u06F9]/g, d => String("\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9".indexOf(d))).replace(/[\u0660-\u0669]/g, d => String("\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".indexOf(d)));
+
+const JALALI_MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+const WEEKDAYS = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه"];
+const jdiv = (a: number, b: number) => Math.floor(a / b);
+
+function gregorianToJalali(gy: number, gm: number, gd: number): [number, number, number] {
+  const gdm = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+  let jy = gy <= 1600 ? 0 : 979;
+  gy -= gy <= 1600 ? 621 : 1600;
+  const gy2 = gm > 2 ? gy + 1 : gy;
+  let days = 365 * gy + jdiv(gy2 + 3, 4) - jdiv(gy2 + 99, 100) + jdiv(gy2 + 399, 400) - 80 + gd + gdm[gm - 1];
+  jy += 33 * jdiv(days, 12053); days %= 12053;
+  jy += 4 * jdiv(days, 1461); days %= 1461;
+  if (days > 365) { jy += jdiv(days - 1, 365); days = (days - 1) % 365; }
+  const jm = days < 186 ? 1 + jdiv(days, 31) : 7 + jdiv(days - 186, 30);
+  const jd = 1 + (days < 186 ? days % 31 : (days - 186) % 30);
+  return [jy, jm, jd];
+}
+
+function jalaliToGregorian(jy: number, jm: number, jd: number): [number, number, number] {
+  jy += 1595;
+  let days = -355668 + 365 * jy + jdiv(jy, 33) * 8 + jdiv((jy % 33) + 3, 4) + jd + (jm < 7 ? (jm - 1) * 31 : (jm - 7) * 30 + 186);
+  let gy = 400 * jdiv(days, 146097); days %= 146097;
+  if (days > 36524) { gy += 100 * jdiv(--days, 36524); days %= 36524; if (days >= 365) days++; }
+  gy += 4 * jdiv(days, 1461); days %= 1461;
+  if (days > 365) { gy += jdiv(days - 1, 365); days = (days - 1) % 365; }
+  let gd = days + 1;
+  const salA = [0, 31, (gy % 4 === 0 && gy % 100 !== 0) || gy % 400 === 0 ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  let gm = 1;
+  while (gm <= 12 && gd > salA[gm]) { gd -= salA[gm]; gm++; }
+  return [gy, gm, gd];
+}
+
+const isoOf = (gy: number, gm: number, gd: number) => `${gy}-${String(gm).padStart(2, "0")}-${String(gd).padStart(2, "0")}`;
+const jalaliOfIso = (iso: string) => { const [gy, gm, gd] = iso.split("-").map(Number); return gregorianToJalali(gy, gm, gd); };
+const isoOfJalali = (jy: number, jm: number, jd: number) => isoOf(...jalaliToGregorian(jy, jm, jd));
+const jalaliMonthLength = (jy: number, jm: number) => jm <= 6 ? 31 : jm <= 11 ? 30 : Math.round((Date.parse(isoOfJalali(jy + 1, 1, 1)) - Date.parse(isoOfJalali(jy, 12, 1))) / 86400000);
+function formatJalaliDate(iso: string) {
+  const [jy, jm, jd] = jalaliOfIso(iso);
+  const weekday = WEEKDAYS[(new Date(`${iso}T12:00:00Z`).getUTCDay() + 1) % 7];
+  return `${weekday} ${toPersianDigits(String(jd))} ${JALALI_MONTHS[jm - 1]} ${toPersianDigits(String(jy))}`;
+}
 
 export default function BookingForm() {
   const [serviceId, setServiceId] = useState(SERVICES[0].id);
@@ -22,8 +64,14 @@ export default function BookingForm() {
   const [success, setSuccess] = useState<SuccessBooking | null>(null);
 
   const service = SERVICES.find(item => item.id === serviceId) ?? SERVICES[0];
-  const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
-  const maxDate = useMemo(() => { const value = new Date(); value.setDate(value.getDate() + 60); return value.toISOString().slice(0, 10); }, []);
+  const today = useMemo(() => { const n = new Date(); return isoOf(n.getFullYear(), n.getMonth() + 1, n.getDate()); }, []);
+  const maxDate = useMemo(() => { const value = new Date(); value.setDate(value.getDate() + 60); return isoOf(value.getFullYear(), value.getMonth() + 1, value.getDate()); }, []);
+  const [view, setView] = useState(() => { const [jy, jm] = jalaliOfIso(today); return { jy, jm }; });
+  const [minJy, minJm] = jalaliOfIso(today);
+  const [maxJy, maxJm] = jalaliOfIso(maxDate);
+  const viewIndex = view.jy * 12 + view.jm;
+  const moveMonth = (delta: number) => setView(current => { const index = current.jy * 12 + (current.jm - 1) + delta; return { jy: Math.floor(index / 12), jm: (index % 12) + 1 }; });
+  const firstWeekday = (new Date(`${isoOfJalali(view.jy, view.jm, 1)}T12:00:00Z`).getUTCDay() + 1) % 7;
   const isFriday = Boolean(date) && new Date(`${date}T12:00:00Z`).getUTCDay() === 5;
   const allowedTimes = TIME_SLOTS.filter(slot => {
     const [hours, minutes] = slot.split(":").map(Number);
@@ -121,7 +169,7 @@ export default function BookingForm() {
         <p className="text-[10px] font-bold text-softplum">کد پیگیری</p>
         <p className="mt-1 text-2xl font-black tracking-[.12em] text-deeprose" dir="ltr">{success.code}</p>
         <div className="mt-4 grid grid-cols-3 gap-2 border-t border-rosesoft/30 pt-4 text-[11px] font-bold text-plum">
-          <span>{success.service}</span><span dir="ltr">{toPersianDigits(success.date)}</span><span>{toPersianDigits(success.time)}</span>
+          <span>{success.service}</span><span>{formatJalaliDate(success.date)}</span><span>{toPersianDigits(success.time)}</span>
         </div>
       </div>
       <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
@@ -149,10 +197,29 @@ export default function BookingForm() {
         <label className="text-xs font-black">شماره تماس
           <span className="relative block"><Phone className="absolute right-4 top-[27px] size-4 text-rosesoft" /><input value={phone} onChange={event => setPhone(event.target.value)} required inputMode="tel" autoComplete="tel" placeholder="۰۹۱۲ ۱۲۳ ۴۵۶۷" className={`${inputClass} pr-11`} dir="rtl" /></span>
         </label>
-        <label className="text-xs font-black sm:col-span-2">تاریخ مراجعه
-          <span className="relative block"><CalendarDays className="pointer-events-none absolute right-4 top-[27px] size-4 text-rosesoft" /><input type="date" value={date} min={today} max={maxDate} onChange={event => { setDate(event.target.value); setTime(""); setError(""); }} required className={`${inputClass} pr-11`} /></span>
-          {isFriday && <span className="mt-2 block text-[11px] font-bold text-coral">جمعه‌ها نوبت داده نمی‌شود؛ لطفاً شنبه تا پنجشنبه را انتخاب کنید.</span>}
-        </label>
+        <div className="text-xs font-black sm:col-span-2">تاریخ مراجعه <span className="font-normal text-softplum">(شمسی)</span>
+          <div className="mt-2 rounded-2xl border border-line bg-base p-4">
+            <div className="flex items-center justify-between">
+              <button type="button" onClick={() => moveMonth(-1)} disabled={viewIndex <= minJy * 12 + minJm} aria-label="ماه قبل" className="grid size-9 place-items-center rounded-full border border-line bg-white text-plum transition hover:border-rosesoft disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight className="size-4" /></button>
+              <p className="flex items-center gap-2 text-sm font-black text-plum"><CalendarDays className="size-4 text-rosegold" /> {JALALI_MONTHS[view.jm - 1]} {toPersianDigits(String(view.jy))}</p>
+              <button type="button" onClick={() => moveMonth(1)} disabled={viewIndex >= maxJy * 12 + maxJm} aria-label="ماه بعد" className="grid size-9 place-items-center rounded-full border border-line bg-white text-plum transition hover:border-rosesoft disabled:cursor-not-allowed disabled:opacity-40"><ChevronLeft className="size-4" /></button>
+            </div>
+            <div className="mt-3 grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-softplum">
+              {WEEKDAYS.map(day => <span key={day} className="py-1">{day}</span>)}
+            </div>
+            <div className="grid grid-cols-7 gap-1">
+              {Array.from({ length: firstWeekday }).map((_, index) => <span key={`empty-${index}`} />)}
+              {Array.from({ length: jalaliMonthLength(view.jy, view.jm) }, (_, index) => index + 1).map(day => {
+                const iso = isoOfJalali(view.jy, view.jm, day);
+                const friday = new Date(`${iso}T12:00:00Z`).getUTCDay() === 5;
+                const disabled = iso < today || iso > maxDate || friday;
+                const selected = date === iso;
+                return <button key={day} type="button" disabled={disabled} onClick={() => { setDate(iso); setTime(""); setError(""); }} aria-pressed={selected} title={friday ? "جمعه‌ها نوبت داده نمی‌شود" : formatJalaliDate(iso)} className={`rounded-xl py-2.5 text-xs font-black transition ${selected ? "bg-deeprose text-white shadow-[0_8px_20px_rgba(166,61,110,.3)]" : disabled ? "cursor-not-allowed text-rosesoft/50 line-through" : "bg-white text-plum hover:bg-mid/70"}`}>{toPersianDigits(String(day))}</button>;
+              })}
+            </div>
+            <p className="mt-3 text-[11px] font-bold text-softplum">{date ? <>تاریخ انتخاب‌شده: <span className="text-deeprose">{formatJalaliDate(date)}</span></> : "جمعه‌ها نوبت داده نمی‌شود."}</p>
+          </div>
+        </div>
       </div>
 
       <fieldset className="mt-6" disabled={!date || isFriday || loadingTimes}>
