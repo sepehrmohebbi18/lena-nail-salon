@@ -7,6 +7,7 @@ import {
   generateBookingCode,
   jsonResponse,
 } from "../_lib/db";
+import { sendBookingTelegramAlert } from "../_lib/telegram";
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -22,54 +23,6 @@ function overlaps(
   durationB: number
 ): boolean {
   return startA < startB + durationB && startB < startA + durationA;
-}
-
-// Optional Telegram alert for a new booking. No-op until both secrets are
-// set in Cloudflare; a failed alert never fails the booking itself.
-async function notifyNewBooking(
-  env: Env,
-  booking: {
-    code: string;
-    serviceName: string;
-    date: string;
-    time: string;
-    name: string;
-    phone: string;
-    note: string;
-  }
-): Promise<void> {
-  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return;
-  try {
-    const jalaliDate = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
-      timeZone: "Asia/Tehran",
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    }).format(new Date(`${booking.date}T12:00:00Z`));
-    const lines = [
-      "رزرو جدید — لنا",
-      `خدمت: ${booking.serviceName}`,
-      `تاریخ: ${jalaliDate} ساعت ${booking.time}`,
-      `نام: ${booking.name}`,
-      `تلفن: ${booking.phone}`,
-      `کد پیگیری: ${booking.code}`,
-    ];
-    if (booking.note) lines.push(`توضیحات: ${booking.note}`);
-    await fetch(
-      `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: env.TELEGRAM_CHAT_ID,
-          text: lines.join("\n"),
-        }),
-      }
-    );
-  } catch (err) {
-    console.error("Telegram booking notification failed:", err);
-  }
 }
 
 export async function onRequestGet({ request, env }: PagesContext): Promise<Response> {
@@ -189,13 +142,14 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
       .bind(code, serviceId, service.name, service.price, service.duration, date, time, name, phone, note)
       .run();
 
-    await notifyNewBooking(env, {
+    await sendBookingTelegramAlert(env, {
       code,
       serviceName: service.name,
+      price: service.price,
       date,
       time,
-      name,
-      phone,
+      customerName: name,
+      customerPhone: phone,
       note,
     });
 
