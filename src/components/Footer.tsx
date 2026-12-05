@@ -1,4 +1,4 @@
-import { ArrowUp, Camera, Clock3, MapPin, Phone, Sparkles } from "lucide-react";
+import { ArrowUp, Camera, Clock3, MapPin, Phone, Sparkles } from "./icons";
 import { BUSINESS } from "./data";
 
 export default function Footer() {

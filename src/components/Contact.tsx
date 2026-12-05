@@ -1,4 +1,4 @@
-import { ArrowUpLeft, Camera, Clock3, MapPin, Navigation, Phone } from "lucide-react";
+import { ArrowUpLeft, Camera, Clock3, MapPin, Navigation, Phone } from "./icons";
 import { BUSINESS } from "./data";
 import BookingForm from "./BookingForm";
 

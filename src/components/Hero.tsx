@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { ArrowLeft, BadgeCheck, CalendarDays, Clock3, MapPin, Sparkles } from "lucide-react";
+import { ArrowLeft, BadgeCheck, CalendarDays, Clock3, MapPin, Sparkles } from "./icons";
 import { IMAGES } from "./data";
 
 export default function Hero() {
   return (
-    <section id="home" className="relative min-h-[760px] overflow-hidden pt-[88px] lg:min-h-[820px]">
+    <section id="home" className="relative min-h-[760px] overflow-hidden lg:min-h-[820px]">
       <div className="pointer-events-none absolute -right-36 top-16 size-[440px] rounded-full bg-mid/60 blur-[90px] soft-pulse" />
       <div className="pointer-events-none absolute bottom-0 left-[30%] size-64 rounded-full bg-[#e5dcfb]/70 blur-[80px]" />
 

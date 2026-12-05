@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { ArrowUpLeft, Camera, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import { ArrowUpLeft, Camera, ChevronLeft, ChevronRight, Expand, X } from "./icons";
 import { BUSINESS, GALLERY } from "./data";
 
 const FILTERS = [

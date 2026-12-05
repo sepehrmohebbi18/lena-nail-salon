@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CalendarDays, Menu, Phone, X } from "lucide-react";
+import { CalendarDays, Menu, Phone, X } from "./icons";
 import { BUSINESS } from "./data";
 
 const LINKS = [
@@ -39,8 +39,12 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled || open ? "border-b border-line bg-base/95 shadow-[0_10px_40px_rgba(166,61,110,.07)] backdrop-blur-xl" : "bg-transparent"}`}>
-      <div className={`mx-auto flex max-w-[1380px] items-center justify-between px-5 transition-all sm:px-8 lg:px-12 ${scrolled ? "h-[74px]" : "h-[88px]"}`}>
+    <header className={`sticky top-0 z-50 border-b border-line bg-base/95 backdrop-blur-xl transition-shadow duration-300 ${scrolled || open ? "shadow-[0_10px_40px_rgba(166,61,110,.10)]" : ""}`}>
+      <div className={`mx-auto flex max-w-[1380px] items-center gap-3 px-5 lg:justify-between transition-all sm:px-8 lg:px-12 h-[72px] lg:h-[88px]`}>
+        <button type="button" onClick={() => setOpen(value => !value)} className="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-white/80 text-plum lg:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "بستن منو" : "باز کردن منو"}>
+          {open ? <X className="size-5" /> : <Menu className="size-5" />}
+        </button>
+
         <a href="#home" onClick={() => setOpen(false)} className="group flex items-center gap-3" aria-label="لنا، صفحه اصلی">
           <span className="relative grid size-11 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-rosesoft to-deeprose text-white shadow-[0_8px_24px_rgba(166,61,110,.25)] transition group-hover:shadow-[0_10px_28px_rgba(166,61,110,.35)]">
             <span className="font-serif text-2xl italic">L</span>
@@ -70,9 +74,7 @@ export default function Navbar() {
           </a>
         </div>
 
-        <button type="button" onClick={() => setOpen(value => !value)} className="grid size-11 place-items-center rounded-full border border-line bg-white/80 text-plum lg:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "بستن منو" : "باز کردن منو"}>
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+        <a href="#booking" onClick={() => setOpen(false)} className="ms-auto grid size-11 shrink-0 place-items-center rounded-full bg-gradient-to-l from-[#c2839a] to-deeprose text-white shadow-[0_8px_20px_rgba(166,61,110,.25)] lg:hidden" aria-label="رزرو نوبت"><CalendarDays className="size-5" /></a>
       </div>
 
       {open && (

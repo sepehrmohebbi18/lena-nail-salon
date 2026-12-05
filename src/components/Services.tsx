@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Check, Clock3, Gift, Hand, Layers3, Paintbrush, RefreshCw, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, Clock3, Gift, Hand, Layers3, Paintbrush, RefreshCw, Sparkles } from "./icons";
 import { PRICE_LIST_BASE, PRICE_LIST_DESIGNS, SERVICES, formatDuration, formatPrice } from "./data";
 
 const ICONS = [Layers3, RefreshCw, Hand, Sparkles, Paintbrush];

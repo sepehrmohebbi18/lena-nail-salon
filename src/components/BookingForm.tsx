@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
-import { CalendarCheck, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock3, Download, LoaderCircle, Phone, ShieldCheck, UserRound } from "lucide-react";
+import { CalendarCheck, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock3, Download, LoaderCircle, Phone, ShieldCheck, UserRound } from "./icons";
 import { BUSINESS, SERVICES, TIME_SLOTS, formatDuration, formatPrice, toPersianDigits } from "./data";
 
 type SuccessBooking = { code: string; service: string; date: string; time: string; duration: number };

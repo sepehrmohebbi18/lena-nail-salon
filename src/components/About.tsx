@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BadgeCheck, Gem, HeartHandshake, ShieldCheck, Sparkles } from "lucide-react";
+import { BadgeCheck, Gem, HeartHandshake, ShieldCheck, Sparkles } from "./icons";
 import { IMAGES } from "./data";
 
 const VALUES = [
