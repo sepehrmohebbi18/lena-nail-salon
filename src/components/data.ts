@@ -100,7 +100,7 @@ export const SERVICES: Service[] = [
 
 export const PRICE_LIST_BASE: Array<{ title: string; price: string }> = [
   { title: "کاشت ناخن (شروع قیمت)", price: "از ۱,۰۰۰,۰۰۰ تومان" },
-  { title: "کاشت ناخن", price: "۶۵۰,۰۰۰ تومان" },
+  { title: "ترمیم / کاشت پایه", price: "۶۵۰,۰۰۰ تومان" },
   { title: "لمینیت ناخن", price: "۵۵۰,۰۰۰ تومان" },
   { title: "ژلیش ساده دست / پا", price: "۴۵۰,۰۰۰ تومان" },
   { title: "ژلیش پا + موادگذاری شست پا", price: "۵۵۰,۰۰۰ تومان" },
