@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Gallery from "@/components/Gallery";
 import About from "@/components/About";
+import Showcase3D from "@/components/Showcase3D";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { BUSINESS } from "@/components/data";
@@ -27,6 +28,7 @@ export default function HomePage() {
         <Hero />
         <Services />
         <Gallery />
+        <Showcase3D />
         <About />
         <Contact />
       </main>
