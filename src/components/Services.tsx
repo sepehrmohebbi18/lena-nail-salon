@@ -4,6 +4,13 @@ import { ArrowLeft, Check, Clock3, Gift, Hand, Layers3, Paintbrush, RefreshCw, S
 import { PRICE_LIST_BASE, PRICE_LIST_DESIGNS, SERVICES, formatDuration, formatPrice } from "./data";
 
 const ICONS = [Layers3, RefreshCw, Hand, Sparkles, Paintbrush];
+const ICON_BADGES = [
+  "from-[#e8a7c3] via-[#c96b96] to-[#a63d6e] shadow-[0_14px_30px_rgba(166,61,110,.38)]",
+  "from-[#c9b8f2] via-[#9d86d9] to-[#7a63b8] shadow-[0_14px_30px_rgba(143,127,201,.38)]",
+  "from-[#f3c9a8] via-[#e09a6b] to-[#c97a45] shadow-[0_14px_30px_rgba(224,154,107,.38)]",
+  "from-[#f2b8c6] via-[#dd7f9c] to-[#b84f78] shadow-[0_14px_30px_rgba(221,127,156,.38)]",
+  "from-[#f6cf9a] via-[#d9a95c] to-[#b07f35] shadow-[0_14px_30px_rgba(217,169,92,.38)]",
+];
 
 export default function Services() {
   const bookService = (id: string) => {
@@ -31,7 +38,7 @@ export default function Services() {
               <article key={service.id} className={`group relative flex flex-col overflow-hidden rounded-[28px] border border-line bg-white p-6 shadow-[0_8px_30px_rgba(166,61,110,.045)] transition-all duration-300 hover:-translate-y-1.5 hover:border-rosesoft/70 hover:shadow-[0_22px_50px_rgba(166,61,110,.12)] sm:p-7 ${wide ? "lg:col-span-3" : "lg:col-span-2"}`}>
                 <span className="absolute -left-12 -top-12 size-32 rounded-full bg-mid/40 transition-transform duration-500 group-hover:scale-150" />
                 <div className="relative flex items-start justify-between gap-4">
-                  <span className={`grid size-13 place-items-center rounded-2xl transition-colors ${service.accent.chip}`}><Icon className="size-6" strokeWidth={1.7} /></span>
+                  <span className={`relative grid size-14 rotate-3 place-items-center overflow-hidden rounded-[20px] bg-gradient-to-br text-white ring-4 ring-soft transition-transform duration-300 group-hover:rotate-0 group-hover:scale-105 ${ICON_BADGES[index]}`}><span className="absolute -right-2 -top-3 size-7 rounded-full bg-white/35 blur-[2px]" /><Icon className="relative size-7" strokeWidth={1.9} /></span>
                   <span className="pt-1 text-[9px] font-semibold tracking-[.12em] text-rosesoft/70" dir="ltr">{service.english}</span>
                 </div>
                 <h3 className="relative mt-6 text-lg font-black text-plum sm:text-xl">{service.name}</h3>

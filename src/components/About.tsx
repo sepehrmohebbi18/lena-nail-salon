@@ -3,10 +3,10 @@ import { BadgeCheck, Gem, HeartHandshake, ShieldCheck, Sparkles } from "./icons"
 import { IMAGES } from "./data";
 
 const VALUES = [
-  { icon: ShieldCheck, title: "بهداشت و استریل ابزار", text: "ضدعفونی سطوح و استریل اصولی ابزار قبل از هر نوبت؛ لوازم مصرفی به‌صورت جداگانه برای هر مراجع.", tint: "bg-mid/70 text-deeprose" },
-  { icon: BadgeCheck, title: "اجرای تخصصی و دقیق", text: "بررسی بستر ناخن و آناتومی دست پیش از شروع، برای انتخاب متد و فرمی که زیبا و بادوام باشد.", tint: "bg-[#e5dcfb]/80 text-lav" },
-  { icon: Gem, title: "متریال درجه یک", text: "استفاده از محصولات باکیفیت و مناسب برای کاشت، ژلیش و مراقبت، با اولویت سلامت ناخن طبیعی.", tint: "bg-[#f6e7cf]/70 text-gold" },
-  { icon: HeartHandshake, title: "مشاوره متناسب با سلیقه شما", text: "انتخاب رنگ، فرم و دیزاین بر اساس سبک زندگی و سلیقه شخصی شما، نه صرفاً مدل‌های پرتکرار.", tint: "bg-[#fbdcd2]/70 text-coral" },
+  { icon: ShieldCheck, title: "بهداشت و استریل ابزار", text: "ضدعفونی سطوح و استریل اصولی ابزار قبل از هر نوبت؛ لوازم مصرفی به‌صورت جداگانه برای هر مراجع.", tint: "from-[#e8a7c3] via-[#c96b96] to-[#a63d6e] shadow-[0_14px_30px_rgba(166,61,110,.38)]" },
+  { icon: BadgeCheck, title: "اجرای تخصصی و دقیق", text: "بررسی بستر ناخن و آناتومی دست پیش از شروع، برای انتخاب متد و فرمی که زیبا و بادوام باشد.", tint: "from-[#c9b8f2] via-[#9d86d9] to-[#7a63b8] shadow-[0_14px_30px_rgba(143,127,201,.38)]" },
+  { icon: Gem, title: "متریال درجه یک", text: "استفاده از محصولات باکیفیت و مناسب برای کاشت، ژلیش و مراقبت، با اولویت سلامت ناخن طبیعی.", tint: "from-[#f6cf9a] via-[#d9a95c] to-[#b07f35] shadow-[0_14px_30px_rgba(217,169,92,.38)]" },
+  { icon: HeartHandshake, title: "مشاوره متناسب با سلیقه شما", text: "انتخاب رنگ، فرم و دیزاین بر اساس سبک زندگی و سلیقه شخصی شما، نه صرفاً مدل‌های پرتکرار.", tint: "from-[#f6bda9] via-[#e58a77] to-[#c45f4a] shadow-[0_14px_30px_rgba(229,138,119,.38)]" },
 ];
 
 const STEPS: Array<[string, string, string]> = [
@@ -37,7 +37,7 @@ export default function About() {
           <div className="mt-8 grid gap-x-7 gap-y-7 sm:grid-cols-2">
             {VALUES.map(value => (
               <div key={value.title} className="group">
-                <span className={`grid size-11 place-items-center rounded-full transition group-hover:scale-105 ${value.tint}`}><value.icon className="size-5" strokeWidth={1.7} /></span>
+                <span className={`relative grid size-14 rotate-3 place-items-center overflow-hidden rounded-[20px] bg-gradient-to-br text-white ring-4 ring-soft transition-transform duration-300 group-hover:rotate-0 group-hover:scale-105 ${value.tint}`}><span className="absolute -right-2 -top-3 size-7 rounded-full bg-white/35 blur-[2px]" /><value.icon className="relative size-7" strokeWidth={1.9} /></span>
                 <h3 className="mt-4 text-sm font-black text-plum">{value.title}</h3>
                 <p className="mt-2 text-xs leading-6 text-softplum">{value.text}</p>
               </div>
